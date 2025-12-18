@@ -1,0 +1,10 @@
+flask
+flask_sqlalchemy
+gunicorn
+pymysql
+flask-jwt-extended
+flask-migrate
+werkzeug
+cryptography
+python-dotenv
+

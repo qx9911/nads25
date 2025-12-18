@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <title>會員查詢</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+<h2>會員查詢</h2>
+
+<form method="get">
+  姓名：
+  <input name="name" value="{{ name }}" placeholder="王?同 / 王大?" />
+  <button type="submit">查詢</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>姓名</th>
+    <th>牧區</th>
+    <th>手機</th>
+    <th>Email</th>
+    <th>年出席</th>
+    <th>12 月</th>
+  </tr>
+
+  {% for m in members %}
+  <tr>
+    <td>{{ m.church_id }}</td>
+    <td>
+      <a href="/members/{{ m.church_id }}">
+        {{ m.name }}
+      </a>
+    </td>
+    <td>{{ m.section }}</td>
+    <td>{{ m.mobile1 }}</td>
+    <td>{{ m.email1 }}</td>
+    <td>{{ m.att_y }}</td>
+    <td>{{ m.att_12m }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>

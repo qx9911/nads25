@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    container_name: nads25-backend
+    ports:
+      - "5000:5000"
+
+  nginx:
+    image: nginx:latest
+    container_name: nads25-nginx
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./frontend/dist:/usr/share/nginx/html
+    ports:
+      - "8080:80"   # ⬅️ 改這裡
+    depends_on:
+      - backend
